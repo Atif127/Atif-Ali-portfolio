@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="QA portfolio showcasing manual testing, test case design, defect reporting, regression testing and basic Playwright automation."
+    />
+    <title>QA Portfolio | Manual Testing & Basic Playwright</title>
+    <style>
+      :root {
+        --bg: #f5f7f6;
+        --surface: #fff;
+        --ink: #172b2a;
+        --muted: #647574;
+        --line: #e1e9e6;
+        --accent: #167c70;
+        --accent2: #c49a58;
+        --navy: #142b2a;
+        --soft: #e8f2ef;
+        --shadow: 0 18px 55px rgba(20, 43, 42, 0.09);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.7 Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: min(1120px, calc(100% - 40px));
+        margin: auto;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 850;
+        letter-spacing: -0.5px;
+        font-size: 20px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      nav {
+        display: flex;
+        gap: 30px;
+      }
+      nav a {
+        font-size: 13px;
+        font-weight: 650;
+        color: #536078;
+        position: relative;
+        padding: 8px 0;
+        transition: 0.2s;
+      }
+      nav a:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent);
+        transition: 0.22s;
+      }
+      nav a:hover {
+        color: var(--accent);
+      }
+      nav a:hover:after,
+      nav a.active:after {
+        width: 100%;
+      }
+      .menu {
+        display: none;
+        border: 0;
+        background: none;
+        font-size: 24px;
+      }
+      .hero {
+        background: var(--navy);
+        color: white;
+        padding: 92px 0 86px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero:before {
+        content: '';
+        position: absolute;
+        width: 520px;
+        height: 520px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        right: -120px;
+        top: -250px;
+        box-shadow:
+          0 0 0 65px rgba(255, 255, 255, 0.025),
+          0 0 0 130px rgba(255, 255, 255, 0.02);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.75fr;
+        gap: 65px;
+        align-items: center;
+        position: relative;
+      }
+      .eyebrow {
+        color: #9bd0c4;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .hero h1 {
+        font-size: clamp(38px, 5.5vw, 64px);
+        line-height: 1.08;
+        letter-spacing: -2.2px;
+        margin: 18px 0;
+      }
+      .hero h1 span {
+        color: #8bc8b9;
+      }
+      .hero p {
+        color: #c2ccdc;
+        max-width: 650px;
+        font-size: 16px;
+      }
+      .actions {
+        display: flex;
+        gap: 13px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 19px;
+        border-radius: 9px;
+        font-weight: 750;
+        font-size: 13px;
+        transition: 0.2s;
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn.primary:hover {
+        background: #11665d;
+        transform: translateY(-2px);
+      }
+      .btn.ghost {
+        border: 1px solid #536078;
+        color: white;
+      }
+      .btn.ghost:hover {
+        border-color: white;
+      }
+      .profile-card {
+        background: #167c70;
+        color: #ffffff;
+        border: 1px solid #167c70;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 25px 65px rgba(0, 0, 0, 0.15);
+      }
+      .profile-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 23px;
+      }
+      .avatar {
+        height: 54px;
+        width: 54px;
+        border-radius: 15px;
+        background: #dcece7;
+        color: #17695f;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        font-weight: 900;
+      }
+      .profile-card h3 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .profile-card small {
+        color: #ffffff;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .stat {
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 11px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 24px;
+        color: #ffffff;
+      }
+      .stat span {
+        font-size: 11px;
+        color: #ffffff;
+      }
+      section {
+        padding: 82px 0;
+      }
+      .section-head {
+        max-width: 650px;
+        margin-bottom: 35px;
+      }
+      .kicker {
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+      .section-head h2 {
+        font-size: 34px;
+        letter-spacing: -1px;
+        line-height: 1.2;
+        margin: 9px 0 12px;
+      }
+      .section-head p,
+      .muted {
+        color: var(--muted);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 55px;
+      }
+      .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 22px;
+      }
+      .tag {
+        background: var(--soft);
+        color: #2454a8;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .principles {
+        display: grid;
+        gap: 12px;
+      }
+      .principle {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 17px 18px;
+        box-shadow: 0 5px 20px rgba(16, 27, 51, 0.025);
+      }
+      .principle b {
+        display: block;
+        font-size: 14px;
+      }
+      .principle span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 23px;
+        box-shadow: 0 8px 25px rgba(16, 27, 51, 0.035);
+        transition: 0.25s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+        border-color: #b8d4cc;
+      }
+      .icon {
+        height: 43px;
+        width: 43px;
+        border-radius: 12px;
+        background: var(--soft);
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+        font-size: 19px;
+        margin-bottom: 17px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+      .card p {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0;
+      }
+      .project {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+      }
+      .project .meta {
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .project ul {
+        padding-left: 18px;
+        color: #596579;
+        font-size: 13px;
+        margin: 12px 0 18px;
+      }
+      .project li {
+        margin: 6px 0;
+      }
+      .project .tagrow {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: auto;
+      }
+      .mini-tag {
+        font-size: 10px;
+        background: #eef2f0;
+        color: #526461;
+        border-radius: 5px;
+        padding: 5px 8px;
+        font-weight: 750;
+      }
+      .process {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .step {
+        padding: 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .step .num {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .step h3 {
+        font-size: 15px;
+        margin: 7px 0;
+      }
+      .step p {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .automation {
+        background: #101b33;
+        color: white;
+      }
+      .automation .section-head p {
+        color: #b8c4d8;
+      }
+      .level {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 11px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 30px;
+        color: #c6d8ff;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .level i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #f4bd55;
+      }
+      .automation-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .dark-card {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.045);
+        padding: 24px;
+        border-radius: 14px;
+      }
+      .dark-card h3 {
+        margin: 0 0 12px;
+      }
+      .dark-card li {
+        color: #c0cadd;
+        font-size: 13px;
+        margin: 8px 0;
+      }
+      .dark-card ul {
+        padding-left: 19px;
+      }
+      .contact {
+        background: #edf3f0;
+      }
+      .contact-box {
+        background: var(--navy);
+        color: white;
+        border-radius: 18px;
+        padding: 38px 42px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+      }
+      .contact-box h2 {
+        margin: 0 0 7px;
+        font-size: 27px;
+      }
+      .contact-box p {
+        margin: 0;
+        color: #c1ccdc;
+        font-size: 13px;
+      }
+      footer {
+        padding: 25px 0;
+        color: #8993a4;
+        font-size: 11px;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @media (max-width: 800px) {
+        .hero-grid,
+        .about-grid,
+        .automation-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-grid {
+          gap: 35px;
+        }
+        .cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .process {
+          grid-template-columns: 1fr 1fr;
+        }
+        .contact-box {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          width: min(100% - 30px, 1120px);
+        }
+        .nav {
+          height: 66px;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          top: 66px;
+          left: 0;
+          right: 0;
+          background: white;
+          padding: 18px 22px 24px;
+          box-shadow: 0 15px 25px rgba(0, 0, 0, 0.08);
+          flex-direction: column;
+          gap: 12px;
+        }
+        nav.open {
+          display: flex;
+        }
+        .menu {
+          display: block;
+        }
+        .hero {
+          padding: 68px 0;
+        }
+        .hero h1 {
+          letter-spacing: -1.5px;
+        }
+        .cards,
+        .process {
+          grid-template-columns: 1fr;
+        }
+        .section-head h2 {
+          font-size: 29px;
+        }
+        section {
+          padding: 64px 0;
+        }
+        .contact-box {
+          padding: 28px 23px;
+        }
+        .footer-inner {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#home">QA<span>.</span>Portfolio</a
+        ><button
+          class="menu"
+          aria-label="Toggle menu"
+          onclick="document.querySelector('nav').classList.toggle('open')"
+        >
+          ☰
+        </button>
+        <nav>
+          <a href="#about">About</a><a href="#skills">Skills</a
+          ><a href="#experience">QA Projects</a><a href="#career">Experience</a
+          ><a href="#process">Approach</a><a href="#automation">Automation</a
+          ><a href="#background">Education</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="home">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="eyebrow">Quality Assurance · Software Testing</div>
+            <h1>Building confidence in every <span>release.</span></h1>
+            <p>
+              QA professional presenting 2 years of project-based experience in
+              manual software testing, test case design, regression testing and
+              defect reporting, alongside additional experience in web
+              development and digital marketing. Familiar with Playwright
+              automation at a basic practical level.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#experience"
+                >Explore my work&nbsp; ↗</a
+              ><a
+                class="btn primary"
+                href="Atif_Ali_QA_Resume.pdf"
+                download="Atif_Ali_QA_Resume.pdf"
+              >
+                Download CV/Resume ↓ </a
+              ><a class="btn ghost" href="#contact">Get in touch</a>
+            </div>
+          </div>
+          <aside class="profile-card">
+            <div class="profile-top">
+              <div class="avatar">QA</div>
+              <div>
+                <h3>QA Engineer</h3>
+                <small>Manual Testing · Basic Playwright</small>
+              </div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat">
+                <strong>2 Years</strong><span>QA project experience</span>
+              </div>
+              <div class="stat">
+                <strong>3</strong><span>Project environments</span>
+              </div>
+              <div class="stat">
+                <strong>Manual</strong><span>Primary testing focus</span>
+              </div>
+              <div class="stat">
+                <strong>Basic</strong><span>Playwright automation</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="wrap about-grid">
+          <div>
+            <div class="section-head">
+              <div class="kicker">Profile</div>
+              <h2>Practical testing with a user-first mindset.</h2>
+              <p>
+                I focus on understanding requirements, exploring application
+                workflows, identifying functional issues and documenting defects
+                so development teams can resolve them efficiently.
+              </p>
+            </div>
+            <p class="muted">
+              My testing approach combines structured test cases with
+              exploratory testing. I pay attention to usability, validation,
+              edge cases, responsive behaviour and the consistency of data
+              across key user journeys.
+            </p>
+            <div class="skill-list">
+              <span class="tag">Manual Testing</span
+              ><span class="tag">Functional Testing</span
+              ><span class="tag">Regression Testing</span
+              ><span class="tag">Smoke Testing</span
+              ><span class="tag">Exploratory Testing</span
+              ><span class="tag">UI Testing</span
+              ><span class="tag">API Testing Basics</span
+              ><span class="tag">Playwright Basics</span>
+            </div>
+          </div>
+          <div class="principles">
+            <div class="principle">
+              <b>Requirement understanding</b
+              ><span
+                >Review user stories, acceptance criteria and expected
+                outcomes.</span
+              >
+            </div>
+            <div class="principle">
+              <b>Structured test coverage</b
+              ><span
+                >Prepare scenarios, test cases and realistic test data.</span
+              >
+            </div>
+            <div class="principle">
+              <b>Actionable defect reports</b
+              ><span
+                >Provide clear steps, actual vs expected results and
+                evidence.</span
+              >
+            </div>
+            <div class="principle">
+              <b>Release confidence</b
+              ><span>Run focused smoke and regression checks after fixes.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" style="background: #fff">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">Core capabilities</div>
+            <h2>Testing skills & tools</h2>
+            <p>
+              A practical toolkit focused on reliable manual testing, supported
+              by beginner-level automation knowledge.
+            </p>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <div class="icon">⌕</div>
+              <h3>Manual Testing</h3>
+              <p>
+                Functional, UI, usability, smoke, sanity, regression and
+                exploratory testing of web application workflows.
+              </p>
+            </div>
+            <div class="card">
+              <div class="icon">▤</div>
+              <h3>Test Documentation</h3>
+              <p>
+                Test scenarios, test cases, checklists, test data, execution
+                notes and concise test summary reports.
+              </p>
+            </div>
+            <div class="card">
+              <div class="icon">⚑</div>
+              <h3>Defect Management</h3>
+              <p>
+                Bug identification, severity and priority awareness,
+                reproducible steps, screenshots and retesting.
+              </p>
+            </div>
+            <div class="card">
+              <div class="icon">⌘</div>
+              <h3>Web & UI Validation</h3>
+              <p>
+                Forms, navigation, responsive layouts, field validation, error
+                messages and cross-browser checks.
+              </p>
+            </div>
+            <div class="card">
+              <div class="icon">⇄</div>
+              <h3>API Testing Basics</h3>
+              <p>
+                Understanding requests and responses, status codes and basic
+                endpoint validation using API tools.
+              </p>
+            </div>
+            <div class="card">
+              <div class="icon">⌁</div>
+              <h3>Tools & Workflow</h3>
+              <p>
+                Playwright basics, browser DevTools, Git/GitHub fundamentals and
+                issue tracking workflows.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="career" style="background: #fff">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">Professional background</div>
+            <h2>Experience beyond QA.</h2>
+            <p>
+              Additional experience in digital marketing, e-commerce and
+              front-end development brings a broader understanding of websites,
+              users and product workflows.
+            </p>
+          </div>
+          <div class="cards" style="grid-template-columns: repeat(2, 1fr)">
+            <article class="card project">
+              <div class="meta">2023 – 2024 · Islamabad, Pakistan</div>
+              <h3>Digital Marketing &amp; E-commerce</h3>
+              <p><strong>PakBargain</strong></p>
+              <ul>
+                <li>
+                  Managed social media accounts and supported marketing
+                  strategies to increase brand visibility, engagement and
+                  conversion.
+                </li>
+                <li>
+                  Created and curated content for Facebook, Instagram, Twitter
+                  and LinkedIn.
+                </li>
+                <li>
+                  Used social media management tools to support content
+                  creation, community engagement and advertising activities.
+                </li>
+                <li>
+                  Researched target audience demographics and behaviour to
+                  inform marketing activities.
+                </li>
+                <li>
+                  Managed Etsy e-commerce operations, including product
+                  listings, discounts and promotions to improve visibility and
+                  sales performance.
+                </li>
+              </ul>
+              <div class="tagrow">
+                <span class="mini-tag">Social Media</span
+                ><span class="mini-tag">E-commerce</span
+                ><span class="mini-tag">Etsy</span
+                ><span class="mini-tag">Content</span>
+              </div>
+            </article>
+            <article class="card project">
+              <div class="meta">2022 – 2023 · Remote · Karachi, Pakistan</div>
+              <h3>Front-End / Back-End Developer / Software Engineer</h3>
+              <p><strong>Techyjeeces</strong></p>
+              <ul>
+                <li>
+                  Developed and maintained responsive web interfaces using HTML,
+                  CSS and JavaScript.
+                </li>
+                <li>
+                  Collaborated with back-end developers and designers to deliver
+                  functional, visually consistent web applications.
+                </li>
+              </ul>
+              <div class="tagrow">
+                <span class="mini-tag">HTML</span
+                ><span class="mini-tag">CSS</span
+                ><span class="mini-tag">JavaScript</span
+                ><span class="mini-tag">Web Development</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">Selected project experience</div>
+            <h2>QA work across real-world products.</h2>
+            <p>
+              Project-focused experience covering property technology and
+              restaurant technology workflows.
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card project">
+              <div class="meta">Project 01 · Real estate technology</div>
+              <h3>Reaixo</h3>
+              <p>
+                Quality checks across property-related website and application
+                workflows.
+              </p>
+              <ul>
+                <li>
+                  Performed manual functional checks on forms, navigation and
+                  user journeys.
+                </li>
+                <li>
+                  Validated field requirements, error handling and successful
+                  form submissions.
+                </li>
+                <li>
+                  Retested fixes and checked key flows for regression issues.
+                </li>
+                <li>
+                  Used basic Playwright with JavaScript for selected repeatable
+                  browser checks.
+                </li>
+              </ul>
+              <div class="tagrow">
+                <span class="mini-tag">Manual QA</span
+                ><span class="mini-tag">Regression</span
+                ><span class="mini-tag">Playwright · Basic</span>
+              </div>
+            </article>
+            <article class="card project">
+              <div class="meta">Project 02 · Real estate website</div>
+              <h3>iNIAZ</h3>
+              <p>
+                Website quality validation with emphasis on page content,
+                navigation and visual consistency.
+              </p>
+              <ul>
+                <li>
+                  Checked page layouts, links, menus and responsive behaviour.
+                </li>
+                <li>
+                  Validated forms and key calls to action across relevant pages.
+                </li>
+                <li>
+                  Reported UI inconsistencies and functional issues with
+                  reproduction details.
+                </li>
+                <li>
+                  Used basic Playwright scripts for selected browser
+                  interactions.
+                </li>
+              </ul>
+              <div class="tagrow">
+                <span class="mini-tag">Manual QA</span
+                ><span class="mini-tag">UI Testing</span
+                ><span class="mini-tag">Playwright · Basic</span>
+              </div>
+            </article>
+            <article class="card project">
+              <div class="meta">Project 03 · Restaurant technology</div>
+              <h3>CafeSquad</h3>
+              <p>
+                Quality review of restaurant-focused website content and
+                user-facing interface elements.
+              </p>
+              <ul>
+                <li>
+                  Reviewed page sections, navigation and interactive UI
+                  elements.
+                </li>
+                <li>
+                  Checked visual consistency, content presentation and
+                  responsive behaviour.
+                </li>
+                <li>
+                  Documented issues and improvement observations for review.
+                </li>
+                <li>
+                  Focused on manual validation and user experience checks.
+                </li>
+              </ul>
+              <div class="tagrow">
+                <span class="mini-tag">Manual QA</span
+                ><span class="mini-tag">UI Review</span
+                ><span class="mini-tag">Usability</span>
+              </div>
+            </article>
+          </div>
+          <p class="muted" style="font-size: 11px; margin-top: 18px">
+            Note: These are project experience summaries. Add exact dates, team
+            role and tools only where they accurately reflect your work.
+          </p>
+        </div>
+      </section>
+
+      <section id="process" style="background: #fff">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">My QA approach</div>
+            <h2>From requirement to verified fix.</h2>
+            <p>
+              A repeatable process helps maintain coverage and makes results
+              easier for the team to understand.
+            </p>
+          </div>
+          <div class="process">
+            <div class="step">
+              <div class="num">01 / UNDERSTAND</div>
+              <h3>Review requirements</h3>
+              <p>
+                Understand the feature, user journey, acceptance criteria and
+                expected behaviour.
+              </p>
+            </div>
+            <div class="step">
+              <div class="num">02 / PREPARE</div>
+              <h3>Design test cases</h3>
+              <p>
+                Cover positive, negative, boundary and alternate scenarios with
+                suitable test data.
+              </p>
+            </div>
+            <div class="step">
+              <div class="num">03 / EXECUTE</div>
+              <h3>Test & report</h3>
+              <p>
+                Execute checks, capture evidence and report reproducible defects
+                clearly.
+              </p>
+            </div>
+            <div class="step">
+              <div class="num">04 / VERIFY</div>
+              <h3>Retest & regress</h3>
+              <p>
+                Verify fixes and run related regression checks before sign-off.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="automation" id="automation">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">Automation exposure</div>
+            <h2>Playwright with JavaScript</h2>
+            <p>
+              I have basic practical experience with Playwright and understand
+              how browser tests can support repeatable checks. Manual testing
+              remains my primary strength.
+            </p>
+            <div style="margin-top: 17px">
+              <span class="level"><i></i> Current level: Basic</span>
+            </div>
+          </div>
+          <div class="automation-grid">
+            <div class="dark-card">
+              <h3>Practised concepts</h3>
+              <ul>
+                <li>Opening pages and navigating between routes</li>
+                <li>Locating elements using role, label and CSS selectors</li>
+                <li>Clicking, filling inputs and submitting forms</li>
+                <li>Basic assertions and expected page checks</li>
+                <li>Positive and negative login scenarios</li>
+              </ul>
+            </div>
+            <div class="dark-card">
+              <h3>Tools & learning focus</h3>
+              <ul>
+                <li>Playwright Test with JavaScript</li>
+                <li>Basic test structure and configuration</li>
+                <li>Running tests from the command line</li>
+                <li>Understanding reports and debugging failures</li>
+                <li>Continuing to improve API and CI workflow knowledge</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="background" style="background: #fff">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">Education &amp; professional toolkit</div>
+            <h2>Education, tools &amp; strengths.</h2>
+            <p>
+              A blend of software engineering education and hands-on experience
+              across testing, development and digital platforms.
+            </p>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <div class="icon">▣</div>
+              <h3>Education</h3>
+              <p>
+                <strong>Bachelor of Science in Software Engineering</strong
+                ><br />Iqra University · 2016 – 2021
+              </p>
+              <p style="margin-top: 12px">
+                <strong>Intermediate</strong><br />Fazaia Degree College,
+                Karachi · 2014 – 2015
+              </p>
+            </div>
+            <div class="card">
+              <div class="icon">⌘</div>
+              <h3>Technical tools</h3>
+              <p>
+                <strong>Testing:</strong> Playwright (Basic), Postman, Chrome
+                DevTools, VS Code, Android Studio, TestFlight
+              </p>
+              <p style="margin-top: 10px">
+                <strong>Development:</strong> JavaScript, HTML, CSS, Node.js,
+                Express, MongoDB (basic familiarity with React)
+              </p>
+              <p style="margin-top: 10px">
+                <strong>Version control:</strong> Git, GitHub
+              </p>
+            </div>
+            <div class="card">
+              <div class="icon">◎</div>
+              <h3>Languages</h3>
+              <p>
+                English — Working Proficiency<br />Urdu — Fluent<br />Pashto —
+                Fluent
+              </p>
+              <h3 style="margin-top: 19px">Key strengths</h3>
+              <p>
+                Problem Solving · Attention to Detail · Analytical Thinking ·
+                Team Collaboration · Adaptability · Clear Bug Documentation ·
+                Quality-Focused Mindset
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <div class="contact-box">
+            <div>
+              <h2>Let's improve product quality.</h2>
+              <p>Open to QA Engineer and Manual QA Tester opportunities.</p>
+
+              <p>
+                <strong>Email:</strong>
+                <a href="mailto:atifali2111@gmail.com">
+                  atifali2111@gmail.com
+                </a>
+              </p>
+
+              <p>
+                <strong>Phone:</strong>
+                <a href="tel:+923412111011"> +92 341 2111011 </a>
+              </p>
+            </div>
+
+            <div class="actions" style="margin: 0">
+              <a
+                class="btn ghost"
+                href="https://www.linkedin.com/in/atif-ali-691481137"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="
+                  background-color: #167c70 !important;
+                  color: #ffffff !important;
+                  border-color: #167c70 !important;
+                "
+                ;
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© 2026 QA Portfolio. All rights reserved.</span
+        ><span>Manual Testing · Functional QA · Basic Playwright</span>
+      </div>
+    </footer>
+    <script>
+      const links = [...document.querySelectorAll('nav a')];
+      const sections = links
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach((s) => {
+          if (window.scrollY >= s.offsetTop - 130) current = '#' + s.id;
+        });
+        links.forEach((a) =>
+          a.classList.toggle('active', a.getAttribute('href') === current),
+        );
+      });
+      links.forEach((a) =>
+        a.addEventListener('click', () =>
+          document.querySelector('nav').classList.remove('open'),
+        ),
+      );
+    </script>
+  </body>
+</html>
